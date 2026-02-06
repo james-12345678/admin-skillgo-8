@@ -1,0 +1,151 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 215 50% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 50% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 50% 18%;
+
+    --primary: 215 100% 28%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 95% 38%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 215 20% 96%;
+    --muted-foreground: 215 30% 50%;
+
+    --accent: 44 88% 50%;
+    --accent-foreground: 215 50% 18%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 30% 90%;
+    --input: 215 30% 90%;
+    --ring: 215 100% 28%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 215 30% 96%;
+
+    --sidebar-foreground: 215 50% 18%;
+
+    --sidebar-primary: 215 100% 28%;
+
+    --sidebar-primary-foreground: 0 0% 100%;
+
+    --sidebar-accent: 44 88% 50%;
+
+    --sidebar-accent-foreground: 215 50% 18%;
+
+    --sidebar-border: 215 40% 88%;
+
+    --sidebar-ring: 215 100% 28%;
+  }
+
+  .dark {
+    --background: 215 40% 10%;
+    --foreground: 215 30% 93%;
+
+    --card: 215 40% 14%;
+    --card-foreground: 215 30% 93%;
+
+    --popover: 215 40% 14%;
+    --popover-foreground: 215 30% 93%;
+
+    --primary: 215 95% 60%;
+    --primary-foreground: 215 40% 10%;
+
+    --secondary: 215 85% 50%;
+    --secondary-foreground: 215 30% 93%;
+
+    --muted: 215 30% 28%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 44 88% 54%;
+    --accent-foreground: 215 30% 93%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 40% 20%;
+    --input: 215 40% 20%;
+    --ring: 215 95% 60%;
+    --sidebar-background: 215 40% 12%;
+    --sidebar-foreground: 215 30% 92%;
+    --sidebar-primary: 215 95% 60%;
+    --sidebar-primary-foreground: 215 40% 10%;
+    --sidebar-accent: 44 88% 54%;
+    --sidebar-accent-foreground: 215 30% 92%;
+    --sidebar-border: 215 40% 18%;
+    --sidebar-ring: 215 95% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, hsl(var(--background)) 0%, hsla(215, 30%, 96%, 0.6) 100%);
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@layer components {
+  .skillgo-card {
+    @apply bg-background border-2 border-primary/20 rounded-lg shadow-sm hover:shadow-md transition-shadow;
+    background: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsla(215, 30%, 96%) 100%);
+  }
+
+  .skillgo-card:hover {
+    @apply border-primary/40;
+  }
+
+  .skillgo-button-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 transition-all;
+    box-shadow: 0 2px 8px hsla(215, 100%, 28%, 0.2);
+  }
+
+  .skillgo-button-primary:hover {
+    box-shadow: 0 4px 12px hsla(215, 100%, 28%, 0.3);
+  }
+
+  .skillgo-accent {
+    @apply text-accent font-semibold;
+  }
+
+  .skillgo-header {
+    @apply border-b border-primary/10;
+    background: linear-gradient(90deg, hsl(0 0% 100%), hsla(215, 30%, 96%));
+  }
+}
